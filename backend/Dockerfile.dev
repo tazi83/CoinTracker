@@ -1,0 +1,25 @@
+FROM gradle:8.5-jdk17
+
+WORKDIR /app
+
+# Gradle Wrapperをコピー
+COPY gradlew .
+COPY gradle gradle
+
+# 実行権限を付与
+RUN chmod +x ./gradlew
+
+# 依存関係のダウンロード用にbuild.gradleをコピー
+COPY build.gradle.kts settings.gradle.kts ./
+
+# 依存関係をダウンロード
+RUN ./gradlew dependencies --no-daemon || true
+
+# ソースコードをコピー
+COPY . .
+
+# ポートを公開
+EXPOSE 8080
+
+# アプリケーションを起動
+CMD ["./gradlew", "bootRun", "--no-daemon"]

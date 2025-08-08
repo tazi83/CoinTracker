@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: kakeibo-backend
+  
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:kakeibo_db}
+    username: ${DB_USER:kakeibo}
+    password: ${DB_PASSWORD:kakeibo_password}
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+  
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+
+jwt:
+  secret: ${JWT_SECRET:kakeibo-secret-key-for-jwt-token-generation-please-change-in-production}
+  expiration: 86400000 # 24 hours
+
+logging:
+  level:
+    com.kakeibo: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
